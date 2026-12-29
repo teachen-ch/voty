@@ -3,6 +3,7 @@
 
 from datetime import datetime
 from ftplib import FTP_TLS
+import ssl
 import os
 import sys
 import time
@@ -74,7 +75,7 @@ if (code != 0):
 
 
 # Upload latest file via FTPES
-ftps = FTP_TLS(BACKUP_SERVER)
+ftps = FTP_TLS(BACKUP_SERVER, context=ssl.create_default_context())
 ftps.login(BACKUP_USER, BACKUP_PASS)
 ftps.prot_p()
 file = open(encPath, 'rb')
